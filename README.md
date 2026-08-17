@@ -1,55 +1,104 @@
-<h3 align="center">
-  <br><br>
-  <samp>
-    <h3>&gt; Hello there! I'm Amine, a Software Engineer based in Strasbourg, France.</h3>
-  </samp>
-  <br>
-</h3>
 
-## 💫 About Me:
+<h1 align="center">Mohamed Amine Bounachada</h1>
 
-🌐 **Mohamed Amine Bounachada** - Senior Full Stack Engineer<br>
-📍 Location: Strasbourg, France (Open to Relocation)<br>
-📧 aminebncd_pro@hotmail.com<br>
-<br>
-Dedicated **Software Engineer** specializing in the conception and maintenance of highly available, event-driven architectures for high-demand sectors. Currently working in the **Fintech** industry, I focus on building secure, scalable B2B SaaS solutions, managing critical financial workflows, and decoupling synchronous bottlenecks using modern message brokers.<br>
-<br>
+<p align="center">
+  <strong>Backend-focused Full-Stack Developer · PHP / Symfony</strong><br>
+  Strasbourg, France
+</p>
 
-### 📌 Core Competencies & Architecture
-* **Asynchronous & Event-Driven Systems:** Decoupling critical HTTP paths from heavy background processes using **Message Queues** (RabbitMQ, Symfony Messenger).
-* **Data Integrity & Concurrency:** Handling Race Conditions, enforcing strict ACID compliance, and utilizing Pessimistic Locking on relational databases.
-* **Security & Multi-Tenancy:** Designing strict data isolation layers via low-level ORM query extensions and complex state machine workflows (Workflow Component).
-* **Regulatory & Fintech Logic:** Implementing KYC/KYT verification flows, Risk-Based Assessment (RBA) engines, and immutable Audit Trails.
-
-### 🚀 Highlighted Project
-**SyndicateSync** *(Private Enterprise POC — Architecture & Code available upon request)*<br>
-*A B2B SaaS platform designed to modernize and secure the Syndicated Loan process.*
-* **Asynchronous Architecture:** Integrated **RabbitMQ** and **Symfony Messenger** to handle heavy background tasks (External KYC checks, Audit logging, Notifications), ensuring API response times < 100ms.
-* **Transaction Integrity:** Implemented `PESSIMISTIC_WRITE` locking on **PostgreSQL** to prevent race conditions during high-concurrency funding tranche allocations.
-* **Tech Stack:** PHP 8.4, Symfony 8, API Platform, React (TanStack Query), PostgreSQL, RabbitMQ, Docker.
-
-### 💬 Let's Connect
-I'm currently open to new challenges in highly technical environments (Fintech, Banking, Enterprise SaaS). If you'd like to discuss system architecture, clean code, or potential collaborations, feel free to reach out.
-
-<br>
-
-🔗 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://fr.linkedin.com/in/mohamed-amine-bounachada) 
+<p align="center">
+  <a href="https://bncd.dev">Website</a> ·
+  <a href="https://www.linkedin.com/in/amine-bounachada">LinkedIn</a> ·
+  <a href="mailto:amine@bncd.dev">Email</a>
+</p>
 
 ---
 
-## 💻 Tech Stack:
+## About
 
-### Architecture & Backend
-![PHP](https://img.shields.io/badge/php-8.x-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![Symfony](https://img.shields.io/badge/symfony-%23000000.svg?style=for-the-badge&logo=symfony&logoColor=white) ![API Platform](https://img.shields.io/badge/API%20Platform-38A2A5?style=for-the-badge&logo=apiplatform&logoColor=white) ![Doctrine](https://img.shields.io/badge/Doctrine_ORM-f56239?style=for-the-badge&logo=php&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) 
+I'm a backend-focused Full-Stack Developer working primarily with **PHP and Symfony** on B2B and financial applications.
 
-### Frontend & UI
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white) ![Chart.js](https://img.shields.io/badge/chart.js-F5788D.svg?style=for-the-badge&logo=chart.js&logoColor=white)
+My day-to-day work involves building and maintaining business-critical workflows, REST APIs, third-party integrations and production systems, with a particular focus on **data integrity, security, maintainability and reliability**.
 
-### Databases, ORM & Message Brokers
-![PostgreSQL](https://img.shields.io/badge/postgresql-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-%23FF6600.svg?style=for-the-badge&logo=rabbitmq&logoColor=white) ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
+I also work across the stack when needed with **Vue, TypeScript, React and Flutter**.
 
-### DevOps, CI/CD & Tools
-![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+I'm particularly interested in **backend engineering, fintech & payment systems, application security, distributed systems and open-source software**.
+
+---
+
+## What I work with
+
+**Backend**  
+PHP 8 · Symfony · Doctrine ORM · API Platform · REST · OpenAPI
+
+**Data & Architecture**  
+PostgreSQL · MySQL · MariaDB · Transactions · Concurrency · RabbitMQ · Symfony Messenger
+
+**Frontend & Mobile**  
+TypeScript · Vue 3 · React · Flutter
+
+**Quality & Infrastructure**  
+PHPUnit · PHPStan · Docker · Git · GitHub Actions · Linux
+
+---
+
+## Professional focus
+
+In my current role, I contribute to interconnected financial applications covering areas such as:
+
+- asset and subscription workflows
+- KYC and onboarding processes
+- third-party APIs and webhooks
+- electronic signatures and document workflows
+- production incidents and corrective maintenance
+- application modernisation, testing and CI/CD
+
+I enjoy working on systems where business rules, reliability and technical constraints matter as much as writing the feature itself.
+
+---
+
+## Projects
+
+### MuscleMind V2
+
+A web and mobile fitness tracking platform built around an **offline-first architecture**.
+
+`Symfony` · `OpenAPI` · `MySQL` · `Vue 3` · `TypeScript` · `Flutter` · `SQLite`
+
+The project explores secure authentication, local persistence, idempotent synchronisation and reliable communication between web, mobile and backend clients.
+
+---
+
+### SyndicateSync
+
+A B2B fintech proof of concept focused on backend architecture for syndicated loan workflows.
+
+`PHP 8.4` · `Symfony 8` · `API Platform` · `PostgreSQL` · `RabbitMQ` · `Docker` · `React`
+
+It explores transactional integrity, multi-tenancy, asynchronous processing and concurrency management in financial workflows.
+
+---
+
+## Currently exploring
+
+I'm continuing to deepen my knowledge around:
+
+- secure API design and application security
+- asynchronous and event-driven architectures
+- authentication and identity systems
+- payment and fintech infrastructure
+- AI-assisted software engineering and MCP integrations
+
+---
+
+## Let's connect
+
+I'm open to opportunities in **France, Luxembourg and remote environments**, particularly around backend engineering, fintech, cybersecurity and complex B2B applications.
+
+**Website:** [bncd.dev](https://bncd.dev)  
+**LinkedIn:** [amine-bounachada](https://www.linkedin.com/in/amine-bounachada)  
+**Email:** [amine@bncd.dev](mailto:amine@bncd.dev)
+
 
 ---
 <br>
