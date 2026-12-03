@@ -1,111 +1,91 @@
-
 <h1 align="center">Mohamed Amine Bounachada</h1>
 
 <p align="center">
-  <strong>Backend-focused Full-Stack Developer · PHP / Symfony</strong><br>
+  <strong>Backend-focused full-stack developer · PHP in production · Symfony in R&amp;D</strong><br>
   Strasbourg, France
 </p>
 
 <p align="center">
-  <a href="https://bncd.dev">Website</a> ·
+  <a href="https://aminebncd.netlify.app">Portfolio</a> ·
+  <a href="https://bncd.dev">bncd.dev</a> ·
   <a href="https://www.linkedin.com/in/amine-bounachada">LinkedIn</a> ·
   <a href="mailto:amine@bncd.dev">Email</a>
 </p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/constellation-dark.svg">
+    <img src="img/constellation-light.svg" width="100%" alt="Map of my projects, the problems they deal with and the technologies they use. Each link is a real usage.">
+  </picture>
+</p>
+
+<p align="center"><sub>Every node is a real project, a problem it deals with, or a technology it uses. Generated from the data of my portfolio.</sub></p>
 
 ---
 
 ## About
 
-I'm a backend-focused Full-Stack Developer working primarily with **PHP and Symfony** on B2B and financial applications.
+I work on a **financial platform in production**: subscriptions, asset transactions, identity verification and KYC, regulatory documents and scheduled jobs, on a PHP codebase that has to keep running while it evolves.
 
-My day-to-day work involves building and maintaining business-critical workflows, REST APIs, third-party integrations and production systems, with a particular focus on **data integrity, security, maintainability and reliability**.
+What I like dealing with: **asynchronous integrations** that reply late or twice, **data consistency** under concurrent access, and **modernising legacy code** without breaking what already works.
 
-I also work across the stack when needed with **Vue, TypeScript, React and Flutter**.
-
-I'm particularly interested in **backend engineering, fintech & payment systems, application security, distributed systems and open-source software**.
+On personal and R&D projects I build with **Symfony** (7/8, API Platform, Messenger), PostgreSQL and RabbitMQ, and Flutter when a product needs a mobile client. I use AI agents in a supervised workflow: tickets, implementation, then human review of every PR.
 
 ---
 
-## What I work with
+## A problem I solve at work
 
-**Backend**  
-PHP 8 · Symfony · Doctrine ORM · API Platform · REST · OpenAPI
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/kyc-replay-dark.svg">
+  <img src="img/kyc-replay-light.svg" width="100%" alt="Sequence diagram: an application sends a KYC analysis request with an idempotency key; the provider sends a running then a completed webhook, then replays the completed one; the application recognises it as already processed and does not write.">
+</picture>
 
-**Data & Architecture**  
-PostgreSQL · MySQL · MariaDB · Transactions · Concurrency · RabbitMQ · Symfony Messenger
+A KYC provider notifies the application through webhooks, with no guarantee of order or uniqueness. Each notification is handled under a lock, the case state is re-read, and an event that is repeated or older than the current state is acknowledged as *already processed*. The case never moves backwards. Data shown is fictitious.
 
-**Frontend & Mobile**  
-TypeScript · Vue 3 · React · Flutter
-
-**Quality & Infrastructure**  
-PHPUnit · PHPStan · Docker · Git · GitHub Actions · Linux
+More step-by-step demos (concurrent allocations, offline sync, agentic workflow) are on the [portfolio](https://aminebncd.netlify.app/projects).
 
 ---
 
-## Professional focus
+## Work, without client names
 
-In my current role, I contribute to interconnected financial applications covering areas such as:
-
-- asset and subscription workflows
-- KYC and onboarding processes
-- third-party APIs and webhooks
-- electronic signatures and document workflows
-- production incidents and corrective maintenance
-- application modernisation, testing and CI/CD
-
-I enjoy working on systems where business rules, reliability and technical constraints matter as much as writing the feature itself.
+| Area | What I did |
+| --- | --- |
+| Fund platform | Extended the asset-transaction workflow (counterparties, risk assessment, signature) and modernised legacy modules into controllers, services and repositories |
+| Identity, KYC, AML | Reworked identity verification, integrated an external KYC analysis service (idempotency, webhooks under lock), built a daily batch AML screening with recovery |
+| Documents | Scheduled exports to SharePoint through Microsoft Graph, monthly statements with failure recovery |
+| Read API | Multi-tenant REST API with per-tenant Bearer keys (hashed secret, expiry, revocation) and a documented contract |
+| E-commerce | Pricing indexed on precious-metal quotes, price held during checkout, accounting ERP exchanges |
+| Member extranet | Membership fees from entry to e-signature, webhook callbacks, scheduled reminders |
 
 ---
 
 ## Projects
 
-### MuscleMind V2
+**[PassTheScent](https://aminebncd.netlify.app/projects#passthescent)** · peer-to-peer web marketplace, in development  
+`Symfony` `Twig` `Tailwind CSS` `Docker`  
+Built solo, with planning and development agents on dedicated branches and every PR reviewed by me. *Private repository.*
 
-A web and mobile fitness tracking platform built around an **offline-first architecture**.
+**[SyndicateSync](https://aminebncd.netlify.app/projects#syndicatesync)** · B2B fintech proof of concept  
+`Symfony 8` `API Platform` `PostgreSQL` `RabbitMQ` `Docker` `React`  
+Syndicated loans: multi-tenancy, transactional integrity, row locks against concurrent allocations. *Private repository, demo on the portfolio.*
 
-`Symfony` · `OpenAPI` · `MySQL` · `Vue 3` · `TypeScript` · `Flutter` · `SQLite`
+**[MuscleMind V2](https://aminebncd.netlify.app/projects#musclemind-v2)** · web and mobile workout tracker  
+`Symfony` `MySQL` `Vue 3` `TypeScript` `Flutter` `SQLite`  
+Offline-first: local queue, idempotent synchronisation, multi-client tests. *Private repository; [V1 is public](https://github.com/Aminebncd/muscleMind).*
 
-The project explores secure authentication, local persistence, idempotent synchronisation and reliable communication between web, mobile and backend clients.
-
----
-
-### SyndicateSync
-
-A B2B fintech proof of concept focused on backend architecture for syndicated loan workflows.
-
-`PHP 8.4` · `Symfony 8` · `API Platform` · `PostgreSQL` · `RabbitMQ` · `Docker` · `React`
-
-It explores transactional integrity, multi-tenancy, asynchronous processing and concurrency management in financial workflows.
+**[Gemini AI Bridge for Blender](https://github.com/Aminebncd/GeminiAIBridgeForBlender)** · AI experiment  
+`Python` `Gemini API`  
+Blender add-on giving contextual help from the Gemini API inside the tool.
 
 ---
 
-## Currently exploring
+## Stack
 
-I'm continuing to deepen my knowledge around:
-
-- secure API design and application security
-- asynchronous and event-driven architectures
-- authentication and identity systems
-- payment and fintech infrastructure
-- AI-assisted software engineering and MCP integrations
+**Backend** · PHP 7.4–8.4 · Symfony 7/8 · Doctrine ORM · API Platform · Messenger · REST · OpenAPI · webhooks  
+**Data** · MySQL · MariaDB · PostgreSQL · transactions and locking · RabbitMQ  
+**Quality** · PHPUnit · PHPStan · Git · GitHub Actions · Docker Compose · Linux  
+**Front & mobile** · TypeScript · Vue 3 · React · Twig · Tailwind · Flutter
 
 ---
 
-## Let's connect
-
-I'm open to opportunities in **France, Luxembourg and remote environments**, particularly around backend engineering, fintech, cybersecurity and complex B2B applications.
-
-**Website:** [bncd.dev](https://bncd.dev)  
-**LinkedIn:** [amine-bounachada](https://www.linkedin.com/in/amine-bounachada)  
-**Email:** [amine@bncd.dev](mailto:amine@bncd.dev)
-
-
----
-<br>
-
-<div align="center">
-  <i>"Always code as if the guy who ends up maintaining your code will be a violent psychopath who knows where you live."</i> - John Woods
-  <br><br><br><br>
-</div>
-
-![Cover](https://github.com/Aminebncd/Aminebncd/blob/main/img/yo.gif)
+<p align="center">Open to full-time roles in France, Luxembourg and remote · <a href="mailto:amine@bncd.dev">amine@bncd.dev</a></p>

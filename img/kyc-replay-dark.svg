@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" role="img" aria-labelledby="t d">
+<title id="t">Asynchronous KYC: a replayed webhook does not move the case backwards</title>
+<desc id="d">Sequence between the application, its database and a KYC provider. The provider replays the completion webhook; the application recognises it as already processed. Fictitious data.</desc>
+<rect width="1000" height="460" rx="18" fill="#0b1017"/>
+<text x="40" y="44" style="font: 600 13px ui-monospace, Menlo, Consolas, monospace; fill:#8b95a4; letter-spacing:.12em">ASYNCHRONOUS KYC · REPLAYED WEBHOOK</text>
+<text x="40" y="66" style="font: 13px ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill:#8b95a4">Lock, re-read state, apply once. Fictitious data.</text>
+<text x="960" y="64" text-anchor="end" opacity="0" style="font: 600 15px ui-monospace, Menlo, Consolas, monospace; fill:#4f8cff">case: draft<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0429;0.0643;0.2000;0.2007;1" dur="14s" repeatCount="indefinite"/></text><text x="960" y="64" text-anchor="end" opacity="0" style="font: 600 15px ui-monospace, Menlo, Consolas, monospace; fill:#4f8cff">case: sent<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2000;0.2214;0.3571;0.3579;1" dur="14s" repeatCount="indefinite"/></text><text x="960" y="64" text-anchor="end" opacity="0" style="font: 600 15px ui-monospace, Menlo, Consolas, monospace; fill:#4f8cff">case: running<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3571;0.3786;0.5143;0.5150;1" dur="14s" repeatCount="indefinite"/></text><text x="960" y="64" text-anchor="end" opacity="0" style="font: 600 15px ui-monospace, Menlo, Consolas, monospace; fill:#3fbf8a">case: completed<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5143;0.5357;0.6714;0.6721;1" dur="14s" repeatCount="indefinite"/></text><text x="960" y="64" text-anchor="end" opacity="0" style="font: 600 15px ui-monospace, Menlo, Consolas, monospace; fill:#3fbf8a">case: completed<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6714;0.6929;0.9571;0.9579;1" dur="14s" repeatCount="indefinite"/></text>
+<text x="170" y="98" text-anchor="middle" style="font: 12px ui-monospace, Menlo, Consolas, monospace; fill:#8b95a4; letter-spacing:.08em">APPLICATION</text><line x1="170" y1="106" x2="170" y2="430" stroke="#243041" stroke-dasharray="4 5"/><text x="470" y="98" text-anchor="middle" style="font: 12px ui-monospace, Menlo, Consolas, monospace; fill:#8b95a4; letter-spacing:.08em">DATABASE</text><line x1="470" y1="106" x2="470" y2="430" stroke="#243041" stroke-dasharray="4 5"/><text x="770" y="98" text-anchor="middle" style="font: 12px ui-monospace, Menlo, Consolas, monospace; fill:#8b95a4; letter-spacing:.08em">KYC PROVIDER</text><line x1="770" y1="106" x2="770" y2="430" stroke="#243041" stroke-dasharray="4 5"/>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.0429;0.0714;0.9571;1" dur="14s" repeatCount="indefinite"/>
+<text x="320" y="138" text-anchor="middle" style="font: 14px ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill:#e9edf3"><tspan style="font: 600 12px ui-monospace, Menlo, Consolas, monospace; fill:#4f8cff">01  </tspan>Case created · idempotency key idem-7f3a</text>
+<line x1="170" y1="148" x2="461" y2="148" stroke="#4f8cff" stroke-width="2"/>
+<path d="M470 148 l-10 -5 v10 z" fill="#4f8cff"/>
+
+</g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.2000;0.2286;0.9571;1" dur="14s" repeatCount="indefinite"/>
+<text x="470" y="192" text-anchor="middle" style="font: 14px ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill:#e9edf3"><tspan style="font: 600 12px ui-monospace, Menlo, Consolas, monospace; fill:#4f8cff">02  </tspan>Analysis request · idem-7f3a</text>
+<line x1="170" y1="202" x2="761" y2="202" stroke="#4f8cff" stroke-width="2"/>
+<path d="M770 202 l-10 -5 v10 z" fill="#4f8cff"/>
+
+</g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.3571;0.3857;0.9571;1" dur="14s" repeatCount="indefinite"/>
+<text x="470" y="246" text-anchor="middle" style="font: 14px ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill:#e9edf3"><tspan style="font: 600 12px ui-monospace, Menlo, Consolas, monospace; fill:#4f8cff">03  </tspan>Webhook #1 · analysis running</text>
+<line x1="770" y1="256" x2="179" y2="256" stroke="#4f8cff" stroke-width="2"/>
+<path d="M170 256 l10 -5 v10 z" fill="#4f8cff"/>
+
+</g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5143;0.5429;0.9571;1" dur="14s" repeatCount="indefinite"/>
+<text x="470" y="300" text-anchor="middle" style="font: 14px ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill:#e9edf3"><tspan style="font: 600 12px ui-monospace, Menlo, Consolas, monospace; fill:#3fbf8a">04  </tspan>Webhook #2 · analysis completed</text>
+<line x1="770" y1="310" x2="179" y2="310" stroke="#3fbf8a" stroke-width="2"/>
+<path d="M170 310 l10 -5 v10 z" fill="#3fbf8a"/>
+
+</g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.6714;0.7000;0.9571;1" dur="14s" repeatCount="indefinite"/>
+<text x="470" y="354" text-anchor="middle" style="font: 14px ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill:#e9edf3"><tspan style="font: 600 12px ui-monospace, Menlo, Consolas, monospace; fill:#d9a441">05  </tspan>Webhook #2 · replayed by the provider</text>
+<line x1="770" y1="364" x2="179" y2="364" stroke="#d9a441" stroke-width="2"/>
+<path d="M170 364 l10 -5 v10 z" fill="#d9a441"/>
+<rect x="350" y="372" width="240" height="22" rx="11" fill="none" stroke="#d9a441"/><text x="470" y="387" text-anchor="middle" style="font: 12px ui-monospace, Menlo, Consolas, monospace; fill:#d9a441">already processed · no write</text>
+</g>
+</svg>
