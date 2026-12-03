@@ -1,111 +1,108 @@
-
-<h1 align="center">Mohamed Amine Bounachada</h1>
-
 <p align="center">
-  <strong>Backend-focused Full-Stack Developer · PHP / Symfony</strong><br>
-  Strasbourg, France
+  <img src="img/header.svg" width="100%" alt="Mohamed Amine Bounachada, backend-focused full-stack developer, Strasbourg">
 </p>
 
 <p align="center">
-  <a href="https://bncd.dev">Website</a> ·
-  <a href="https://www.linkedin.com/in/amine-bounachada">LinkedIn</a> ·
-  <a href="mailto:amine@bncd.dev">Email</a>
+  <a href="https://aminebncd.netlify.app"><code>portfolio</code></a> ·
+  <a href="https://bncd.dev"><code>bncd.dev</code></a> ·
+  <a href="https://www.linkedin.com/in/amine-bounachada"><code>linkedin</code></a> ·
+  <a href="mailto:amine@bncd.dev"><code>amine@bncd.dev</code></a>
 </p>
 
----
+<p align="center">
+  <img src="img/ops.svg" width="100%" alt="Current operations: fund platform in production, PassTheScent and MuscleMind V2 in development, SyndicateSync proof of concept">
+</p>
 
-## About
+<p align="center">
+  <img src="img/stack-orbit.svg" width="100%" alt="Tech stack in orbit around the backend core">
+</p>
 
-I'm a backend-focused Full-Stack Developer working primarily with **PHP and Symfony** on B2B and financial applications.
+<details>
+<summary><code>$ cat patterns.md</code> · the code I keep reaching for</summary>
 
-My day-to-day work involves building and maintaining business-critical workflows, REST APIs, third-party integrations and production systems, with a particular focus on **data integrity, security, maintainability and reliability**.
-
-I also work across the stack when needed with **Vue, TypeScript, React and Flutter**.
-
-I'm particularly interested in **backend engineering, fintech & payment systems, application security, distributed systems and open-source software**.
-
----
-
-## What I work with
-
-**Backend**  
-PHP 8 · Symfony · Doctrine ORM · API Platform · REST · OpenAPI
-
-**Data & Architecture**  
-PostgreSQL · MySQL · MariaDB · Transactions · Concurrency · RabbitMQ · Symfony Messenger
-
-**Frontend & Mobile**  
-TypeScript · Vue 3 · React · Flutter
-
-**Quality & Infrastructure**  
-PHPUnit · PHPStan · Docker · Git · GitHub Actions · Linux
-
----
-
-## Professional focus
-
-In my current role, I contribute to interconnected financial applications covering areas such as:
-
-- asset and subscription workflows
-- KYC and onboarding processes
-- third-party APIs and webhooks
-- electronic signatures and document workflows
-- production incidents and corrective maintenance
-- application modernisation, testing and CI/CD
-
-I enjoy working on systems where business rules, reliability and technical constraints matter as much as writing the feature itself.
-
----
-
-## Projects
-
-### MuscleMind V2
-
-A web and mobile fitness tracking platform built around an **offline-first architecture**.
-
-`Symfony` · `OpenAPI` · `MySQL` · `Vue 3` · `TypeScript` · `Flutter` · `SQLite`
-
-The project explores secure authentication, local persistence, idempotent synchronisation and reliable communication between web, mobile and backend clients.
-
----
-
-### SyndicateSync
-
-A B2B fintech proof of concept focused on backend architecture for syndicated loan workflows.
-
-`PHP 8.4` · `Symfony 8` · `API Platform` · `PostgreSQL` · `RabbitMQ` · `Docker` · `React`
-
-It explores transactional integrity, multi-tenancy, asynchronous processing and concurrency management in financial workflows.
-
----
-
-## Currently exploring
-
-I'm continuing to deepen my knowledge around:
-
-- secure API design and application security
-- asynchronous and event-driven architectures
-- authentication and identity systems
-- payment and fintech infrastructure
-- AI-assisted software engineering and MCP integrations
-
----
-
-## Let's connect
-
-I'm open to opportunities in **France, Luxembourg and remote environments**, particularly around backend engineering, fintech, cybersecurity and complex B2B applications.
-
-**Website:** [bncd.dev](https://bncd.dev)  
-**LinkedIn:** [amine-bounachada](https://www.linkedin.com/in/amine-bounachada)  
-**Email:** [amine@bncd.dev](mailto:amine@bncd.dev)
-
-
----
 <br>
 
-<div align="center">
-  <i>"Always code as if the guy who ends up maintaining your code will be a violent psychopath who knows where you live."</i> - John Woods
-  <br><br><br><br>
-</div>
+Simplified versions, written for this page. The real ones live in private codebases.
+
+### A webhook can arrive twice, or too late
+
+```php
+public function handle(WebhookEvent $event): Outcome
+{
+    return $this->connection->transactional(function () use ($event): Outcome {
+        $case = $this->cases->lockById($event->caseId); // SELECT ... FOR UPDATE
+
+        if ($case->hasProcessed($event->id) || $event->step <= $case->step()) {
+            return Outcome::AlreadyProcessed; // replayed or late: acknowledge, write nothing
+        }
+
+        $case->apply($event);
+        $this->cases->save($case);
+
+        return Outcome::Applied; // side effects are dispatched after commit, not here
+    });
+}
+```
+
+Providers retry on their own schedule. Lock, re-read, compare, then apply once: the case never moves backwards.
+
+### Two buyers, one remaining slot
+
+```sql
+-- Option 1: the check lives in the database
+UPDATE tranche
+SET committed = committed + :amount
+WHERE id = :id
+  AND committed + :amount <= capacity;
+-- 0 rows affected = refused, no race possible
+
+-- Option 2: the check needs application logic
+BEGIN;
+SELECT committed, capacity FROM tranche WHERE id = :id FOR UPDATE;
+-- validate in code, then UPDATE
+COMMIT;
+```
+
+I start with option 1 and only take the lock when the rule cannot be written as a `WHERE` clause.
+
+### Offline, then online, without duplicates
+
+```dart
+// Offline: the operation is stored with its own id
+await queue.insert(PendingOp(id: uuid.v4(), type: 'session.create', payload: session.toJson()));
+
+// Back online: replaying the same id is safe
+for (final op in await queue.pending()) {
+  final response = await api.post('/sync', body: op.payload, headers: {'Idempotency-Key': op.id});
+  if (response.statusCode == 200 || response.statusCode == 201) {
+    await queue.remove(op.id);
+  }
+}
+```
+
+The server keeps the ids it has applied. A lost response means a retry, never a second workout.
+
+</details>
+
+<details>
+<summary><code>$ cat agents.rules</code> · how I work with AI agents</summary>
+
+<br>
+
+I build with Codex and Claude, inside rules I set before they write a line:
+
+- **Audit before proposing.** The agent reads routes, tests and the actual state of the code before suggesting anything.
+- **One ticket, one branch, one draft PR.** Nothing reaches `develop` without my review.
+- **Say what is proven.** Every summary separates *implemented*, *validated*, *decided* and *assumed*.
+- **Destructive operations are prepared, not run.** I execute them and send back the output.
+- **No test slop.** A test exists because it protects a behaviour, not to raise a number.
+
+</details>
+
+<br>
+
+<p align="center">
+  <img src="img/footer-ticker.svg" width="100%" alt="Open to full-time roles in France, Luxembourg and remote. amine@bncd.dev">
+</p>
 
 ![Cover](https://github.com/Aminebncd/Aminebncd/blob/main/img/yo.gif)
