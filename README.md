@@ -1,22 +1,26 @@
-<h1 align="center">Mohamed Amine Bounachada</h1>
-
 <p align="center">
-  <strong>Backend-focused full-stack developer · Strasbourg</strong><br>
-  PHP in production on a financial platform · Symfony on my own projects
+  <img src="img/header.svg" width="100%" alt="Mohamed Amine Bounachada, backend-focused full-stack developer, Strasbourg">
 </p>
 
 <p align="center">
-  <a href="https://aminebncd.netlify.app">Portfolio</a> ·
-  <a href="https://bncd.dev">bncd.dev</a> ·
-  <a href="https://www.linkedin.com/in/amine-bounachada">LinkedIn</a> ·
-  <a href="mailto:amine@bncd.dev">Email</a>
+  <a href="https://aminebncd.netlify.app"><code>portfolio</code></a> ·
+  <a href="https://bncd.dev"><code>bncd.dev</code></a> ·
+  <a href="https://www.linkedin.com/in/amine-bounachada"><code>linkedin</code></a> ·
+  <a href="mailto:amine@bncd.dev"><code>amine@bncd.dev</code></a>
 </p>
 
----
+<p align="center">
+  <img src="img/ops.svg" width="100%" alt="Current operations: fund platform in production, PassTheScent and MuscleMind V2 in development, SyndicateSync proof of concept">
+</p>
 
-My portfolio tells the stories. This page shows the code side: the patterns I keep reaching for, and how I work with AI agents without losing control of the codebase.
+<p align="center">
+  <img src="img/stack-orbit.svg" width="100%" alt="Tech stack in orbit around the backend core">
+</p>
 
-## Patterns I keep coming back to
+<details>
+<summary><code>$ cat patterns.md</code> · the code I keep reaching for</summary>
+
+<br>
 
 Simplified versions, written for this page. The real ones live in private codebases.
 
@@ -78,9 +82,12 @@ for (final op in await queue.pending()) {
 
 The server keeps the ids it has applied. A lost response means a retry, never a second workout.
 
----
+</details>
 
-## Working with AI agents
+<details>
+<summary><code>$ cat agents.rules</code> · how I work with AI agents</summary>
+
+<br>
 
 I build with Codex and Claude, inside rules I set before they write a line:
 
@@ -90,20 +97,12 @@ I build with Codex and Claude, inside rules I set before they write a line:
 - **Destructive operations are prepared, not run.** I execute them and send back the output.
 - **No test slop.** A test exists because it protects a behaviour, not to raise a number.
 
----
+</details>
 
-## Currently
+<br>
 
-- Building **PassTheScent**, a peer-to-peer marketplace, solo, with a planning agent and a development agent
-- Reading more about **payment systems and identity**
-
-## Public repositories worth opening
-
-- [GeminiAIBridgeForBlender](https://github.com/Aminebncd/GeminiAIBridgeForBlender): a Blender add-on that brings the Gemini API into the 3D workflow
-- [muscleMind](https://github.com/Aminebncd/muscleMind): first version of my workout tracker, before the offline-first rewrite
-
-<p align="center"><sub>Open to full-time roles in France, Luxembourg and remote.</sub></p>
-
----
+<p align="center">
+  <img src="img/footer-ticker.svg" width="100%" alt="Open to full-time roles in France, Luxembourg and remote. amine@bncd.dev">
+</p>
 
 ![Cover](https://github.com/Aminebncd/Aminebncd/blob/main/img/yo.gif)

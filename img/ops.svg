@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 326" width="1000" height="326" role="img" aria-label="Current operations: fund platform in production, PassTheScent and MuscleMind V2 in development, SyndicateSync proof of concept">
+<rect width="1000" height="326" rx="16" fill="#06090e"/>
+<text x="40" y="44" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#7f8a99">SYS://ACTIVE_OPERATIONS</text>
+<text x="960" y="44" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#7f8a99">CLIENT NAMES REDACTED</text>
+<g>
+<rect x="40" y="66" width="920" height="44" rx="6" fill="#0b1118" stroke="#1b2633"/>
+<circle cx="64" cy="88" r="5" fill="#3fbf8a"><animate attributeName="opacity" values="1;.25;1" dur="1.60s" repeatCount="indefinite"/></circle>
+<text x="84" y="93" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7f8a99" letter-spacing="1">OP-01</text>
+<text x="150" y="93" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e9edf3">Fund platform</text>
+<text x="310" y="93" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7f8a99">subscriptions · asset transactions · KYC · documents</text>
+<text x="940" y="93" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#3fbf8a">PRODUCTION</text>
+</g><g>
+<rect x="40" y="120" width="920" height="44" rx="6" fill="#0b1118" stroke="#1b2633"/>
+<circle cx="64" cy="142" r="5" fill="#5fe3ff"><animate attributeName="opacity" values="1;.25;1" dur="1.95s" repeatCount="indefinite"/></circle>
+<text x="84" y="147" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7f8a99" letter-spacing="1">OP-02</text>
+<text x="150" y="147" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e9edf3">PassTheScent</text>
+<text x="310" y="147" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7f8a99">peer-to-peer marketplace · Symfony · agentic workflow</text>
+<text x="940" y="147" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#5fe3ff">IN DEVELOPMENT</text>
+</g><g>
+<rect x="40" y="174" width="920" height="44" rx="6" fill="#0b1118" stroke="#1b2633"/>
+<circle cx="64" cy="196" r="5" fill="#5fe3ff"><animate attributeName="opacity" values="1;.25;1" dur="2.30s" repeatCount="indefinite"/></circle>
+<text x="84" y="201" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7f8a99" letter-spacing="1">OP-03</text>
+<text x="150" y="201" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e9edf3">MuscleMind V2</text>
+<text x="310" y="201" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7f8a99">web + mobile · offline-first · idempotent sync</text>
+<text x="940" y="201" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#5fe3ff">IN DEVELOPMENT</text>
+</g><g>
+<rect x="40" y="228" width="920" height="44" rx="6" fill="#0b1118" stroke="#1b2633"/>
+<circle cx="64" cy="250" r="5" fill="#d9a441"><animate attributeName="opacity" values="1;.25;1" dur="2.65s" repeatCount="indefinite"/></circle>
+<text x="84" y="255" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7f8a99" letter-spacing="1">OP-04</text>
+<text x="150" y="255" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e9edf3">SyndicateSync</text>
+<text x="310" y="255" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7f8a99">syndicated loans · multi-tenant · row locks</text>
+<text x="940" y="255" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#d9a441">PROOF OF CONCEPT</text>
+</g>
+<g stroke="#5fe3ff" stroke-width="2" fill="none" opacity=".9">
+<path d="M16 34V16H34"/><path d="M966 16H984V34"/>
+<path d="M16 292V310H34"/><path d="M966 310H984V292"/></g>
+</svg>
